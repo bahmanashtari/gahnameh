@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
 </head>
 <body>
 <main>
@@ -31,6 +32,15 @@
   <div class="grid" id="grid"></div>
   <section class="info" id="info"></section>
   <p class="note" id="note"></p>
+  <details class="look">
+    <summary>ظاهر</summary>
+    <div class="row"><span>حالت</span><div class="seg" id="mode" role="radiogroup" aria-label="حالت نمایش">
+      <button data-v="auto" role="radio">خودکار</button><button data-v="light" role="radio">روشن</button><button data-v="dark" role="radio">تیره</button>
+    </div></div>
+    <div class="row"><span>رنگ</span><div class="dots" id="acc" role="radiogroup" aria-label="رنگ اصلی">
+      <button data-v="blue" role="radio" aria-label="آبی"></button><button data-v="gold" role="radio" aria-label="طلایی"></button><button data-v="rose" role="radio" aria-label="سرخ"></button><button data-v="violet" role="radio" aria-label="بنفش"></button>
+    </div></div>
+  </details>
   <footer>طراحی و ساخت: <b>بهمن اشتری</b><span>Designed &amp; engineered by Bahman Ashtari</span></footer>
 </main>
 <script src="app.js"></script>

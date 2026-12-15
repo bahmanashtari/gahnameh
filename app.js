@@ -79,6 +79,10 @@ document.addEventListener('keydown',ev=>{if(ev.target.tagName==='SELECT')return;
 let x0=null;
 $('grid').addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});
 $('grid').addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)shift(dx>0?1:-1)});
+function look(){const t=window.gahTheme&&gahTheme.get();if(!t)return;
+  for(const [id,v] of [['mode',t.mode],['acc',t.acc]])for(const b of $(id).children)b.setAttribute('aria-checked',String(b.dataset.v===v))}
+for(const [id,key] of [['mode','gah-mode'],['acc','gah-acc']])$(id).addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(!b||!window.gahTheme)return;gahTheme.set(key,b.dataset.v);look()});
+look();
 render();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const t=local();if(!same(t,TODAY)){const onToday=same(sel,TODAY);TODAY=t;if(onToday)view=sel=TODAY;render()}});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
