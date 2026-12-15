@@ -10,36 +10,26 @@ const same=(a,b)=>a.getTime()===b.getTime();
 
 const parts=cal=>{const f=new Intl.DateTimeFormat('en-u-ca-'+cal+'-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
   return d=>{const o={};for(const p of f.formatToParts(d))if(p.type==='year'||p.type==='month'||p.type==='day'||p.type==='relatedYear')o[p.type]=parseInt(p.value,10);return{y:o.year??o.relatedYear,m:o.month,d:o.day}}};
-const persian=parts('persian'),islamic=parts('islamic-umalqura');
+const persian=parts('persian');
 
 const PM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
-const HM=['محرم','صفر','ربیع‌الاول','ربیع‌الثانی','جمادی‌الاول','جمادی‌الثانی','رجب','شعبان','رمضان','شوال','ذی‌القعده','ذی‌الحجه'];
-const KM=['خاکەلێوە','گوڵان','جۆزەردان','پووشپەڕ','گەلاوێژ','خەرمانان','ڕەزبەر','گەڵاڕێزان','سەرماوەز','بەفرانبار','ڕێبەندان','ڕەشەمە'];
 const GM=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
 const YZ=['هرمزد','بهمن','اردیبهشت','شهریور','سپندارمذ','خرداد','امرداد','دی‌به‌آذر','آذر','آبان','خور','ماه','تیر','گوش','دی‌به‌مهر','مهر','سروش','رشن','فروردین','ورهرام','رام','باد','دی‌به‌دین','دین','ارد','اشتاد','آسمان','زامیاد','مانتره‌سپند','انارام'];
 const GATHA=['اهنود','اشتود','سپنتمد','وهوخشتر','وهیشتواشت','اورداد'];
 
 // day of Solar Hijri year (1-based)
 const shDoy=d=>{const p=persian(d);return p.m<=6?(p.m-1)*31+p.d:186+(p.m-7)*30+p.d};
-const JDN=d=>Math.floor(d.getTime()/DAY)+2440588;
-const YZ_EPOCH=1952063; // 16 June 632 (Julian) = 1 Farvardin 1 Yazdgerdi
 
 // each calendar: get(date) -> {y,m,d}, mon(y,m) name, sub(date,parts) small text in cell
 const greg=d=>({y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()});
 const zoroDay=p=>p.m===13?GATHA[p.d-1]:YZ[p.d-1];
 const CALS=[
  {id:'sh',name:'خورشیدی (هجری شمسی)',get:persian,mon:(y,m)=>PM[m-1],sub:d=>fa(greg(d).d)},
- {id:'hq',name:'قمری (هجری قمری)',get:islamic,mon:(y,m)=>HM[m-1],sub:d=>fa(persian(d).d)},
  {id:'ip',name:'شاهنشاهی',get:d=>{const p=persian(d);return{...p,y:p.y+1180}},mon:(y,m)=>PM[m-1],sub:d=>fa(greg(d).d)},
- {id:'zr',name:'زرتشتی (دینی / باستانی)',get:d=>{const p=persian(d),n=shDoy(d);return n>360?{y:p.y+2359,m:13,d:n-360}:{y:p.y+2359,m:Math.floor((n-1)/30)+1,d:(n-1)%30+1}},mon:(y,m)=>m===13?'گاهان (پنجه)':PM[m-1],sub:(d,p)=>zoroDay(p)},
- {id:'yz',name:'یزدگردی (قدیمی)',get:d=>{const n=JDN(d)-YZ_EPOCH,r=n%365;return r>=360?{y:Math.floor(n/365)+1,m:13,d:r-359}:{y:Math.floor(n/365)+1,m:Math.floor(r/30)+1,d:r%30+1}},mon:(y,m)=>m===13?'گاهان (پنجه)':PM[m-1],sub:(d,p)=>zoroDay(p)},
- {id:'ku',name:'کردی',get:d=>{const p=persian(d);return{...p,y:p.y+1321}},mon:(y,m)=>KM[m-1],sub:d=>fa(greg(d).d)}
+ {id:'zr',name:'زرتشتی (دینی / باستانی)',get:d=>{const p=persian(d),n=shDoy(d);return n>360?{y:p.y+2359,m:13,d:n-360}:{y:p.y+2359,m:Math.floor((n-1)/30)+1,d:(n-1)%30+1}},mon:(y,m)=>m===13?'گاهان (پنجه)':PM[m-1],sub:(d,p)=>zoroDay(p)}
 ];
 const NOTES={
- hq:'تاریخ قمری بر پایهٔ تقویم ام‌القری است و ممکن است با تقویم رسمی ایران (رؤیت هلال) یک روز فرق داشته باشد.',
  zr:'ماه‌ها ۳۰ روزه‌اند و پنج روز گاهان (در سال کبیسه شش روز) پایان سال می‌آید. زیر هر روز نام ایزد آن روز آمده است.',
- yz:'سال ۳۶۵ روزهٔ بدون کبیسه، از ۱۶ ژوئن ۶۳۲ میلادی. نوروز آن هر چهار سال یک روز جابه‌جا می‌شود.',
- ku:'همان سال خورشیدی با مبدأ ۶۱۲ پیش از میلاد و نام ماه‌های کردی (سورانی).',
  ip:'همان تقویم خورشیدی با مبدأ تاج‌گذاری کوروش (۱۱۸۰ سال پیش از هجرت).'
 };
 const full=(c,d)=>{const p=c.get(d);return fa(p.d)+' '+c.mon(p.y,p.m)+' '+fa(p.y)};
@@ -74,7 +64,7 @@ function render(){
     h+=`<button class="${cls}" data-t="${d.getTime()}" aria-label="${full(cal,d)}"><span class="n">${fa(q.d)}</span><span class="s">${cal.sub(d,q)}</span></button>`}
   $('grid').innerHTML=h;
   $('info').innerHTML='<h3>'+WD[col(sel)]+'، '+full(cal,sel)+'</h3><ul>'+
-    CALS.map(c=>`<li class="${c===cal?'on':''}"><span>${c.name}</span><span>${full(c,sel)}${c.id==='zr'||c.id==='yz'?' · روز '+zoroDay(c.get(sel)):''}</span></li>`).join('')+
+    CALS.map(c=>`<li class="${c===cal?'on':''}"><span>${c.name}</span><span>${full(c,sel)}${c.id==='zr'?' · روز '+zoroDay(c.get(sel)):''}</span></li>`).join('')+
     `<li><span>میلادی</span><span>${gFull(sel)}</span></li></ul>`;
   $('note').textContent=NOTES[cal.id]||'';
 }

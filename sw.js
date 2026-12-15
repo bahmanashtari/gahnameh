@@ -1,5 +1,5 @@
 // Offline cache for the app's own files only. No network calls to other sites.
-const CACHE = 'gahnameh-v3';
+const CACHE = 'gahnameh-v4';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
   'fonts/vazirmatn.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png'];
 
