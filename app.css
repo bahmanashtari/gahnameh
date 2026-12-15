@@ -37,3 +37,6 @@ select,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .info li.on span:last-child{color:var(--acc);font-weight:600}
 .note{font-size:13px;color:var(--mut);margin:0}
 @media(prefers-reduced-motion:no-preference){.c{transition:background .15s}}
+footer{margin-top:8px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:14px;color:var(--mut);text-align:center}
+footer b{color:var(--ink);font-weight:600}
+footer span{display:block;font-size:13px;direction:ltr}
