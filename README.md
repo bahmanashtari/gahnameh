@@ -20,7 +20,9 @@
 4. برای رفتن به ماه بعد یا قبل، از دکمه‌های ‹ و › استفاده کن، یا روی جدول انگشتت را به چپ و راست بکش. دکمهٔ «امروز» تو را به امروز برمی‌گرداند.
 5. اگر روی یک روز بزنی، پایین صفحه همان تاریخ را در همهٔ تقویم‌ها و به میلادی نشان می‌دهد.
 
-اپ یادش می‌ماند آخرین بار کدام تقویم را انتخاب کرده بودی.
+6. از بخش «ظاهر» پایین صفحه می‌توانی حالت روشن، تیره یا خودکار (هماهنگ با تنظیم گوشی) و یکی از چهار رنگ اصلی را انتخاب کنی.
+
+اپ تقویم، حالت و رنگی را که انتخاب کرده‌ای به خاطر می‌سپارد.
 
 ## نصب به شکل اپ
 
@@ -49,7 +51,7 @@
 - همهٔ محاسبه‌ها در خود مرورگر انجام می‌شود و هیچ داده‌ای جایی فرستاده نمی‌شود.
 - اپ هیچ اسکریپت، فونت یا تصویری از سایت دیگری بارگذاری نمی‌کند. ردیاب، تبلیغ و حساب کاربری ندارد.
 - یک سیاست امنیتی محتوا (CSP) سخت‌گیرانه هر بارگذاری از بیرون را مسدود می‌کند.
-- تنها چیزی که روی دستگاه ذخیره می‌شود، نام تقویم انتخاب‌شده است.
+- تنها چیزهایی که روی دستگاه ذخیره می‌شوند، تقویم، حالت روشن یا تیره و رنگ انتخاب‌شده است.
 
 ---
 
@@ -57,7 +59,7 @@
 
 **Gahnameh** is a minimal Persian calendar web app, designed and engineered by **Bahman Ashtari**. It shows the current month in the Solar Hijri, Imperial and Zoroastrian calendars.
 
-- **Use:** open https://bahmanashtari.github.io/gahnameh/, pick a calendar from the menu, swipe or use the arrows to change months, and tap a day to see it in every calendar.
+- **Use:** open https://bahmanashtari.github.io/gahnameh/, pick a calendar from the menu, swipe or use the arrows to change months, and tap a day to see it in every calendar. Under *ظاهر* (Appearance) pick light, dark or automatic mode and one of four accent colors.
 - **Android:** open in Chrome, then ⋮ menu, then *Install app* or *Add to Home screen*.
 - **iPhone / iPad:** open in Safari, then Share, then *Add to Home Screen*.
 - **Desktop:** open in Chrome or Edge, then click the install icon in the address bar.
