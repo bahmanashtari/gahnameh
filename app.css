@@ -1,6 +1,5 @@
 @font-face{font-family:Vazirmatn;src:url(fonts/vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#0d1a1d);--ink:light-dark(#12262b,#eef1ef);--mut:light-dark(#7d8a8c,#7f9497);--acc:light-dark(#0e7c86,#4fd1c5)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#121212;--ink:#e8eaed;--mut:#9aa0a6;--acc:#8ab4f8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}

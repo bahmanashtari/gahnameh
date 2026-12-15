@@ -9,17 +9,14 @@
 ## تقویم‌ها
 
 - خورشیدی (هجری شمسی)
-- قمری (هجری قمری، بر پایهٔ ام‌القری، ممکن است با تقویم رسمی ایران یک روز فرق کند)
 - شاهنشاهی
 - زرتشتی (دینی / باستانی)، با نام ایزد هر روز
-- یزدگردی (قدیمی)
-- کردی، با نام ماه‌های کردی
 
 ## روش استفاده
 
 1. لینک اپ را باز کن.
 2. از منوی بالای صفحه تقویمی را که می‌خواهی انتخاب کن.
-3. ماه جاری نمایش داده می‌شود و امروز رنگی است. عدد کوچک زیر هر روز، روز میلادی است. در تقویم‌های زرتشتی و یزدگردی، به جای آن نام ایزد آن روز آمده است.
+3. ماه جاری نمایش داده می‌شود و امروز رنگی است. عدد کوچک زیر هر روز، روز میلادی است. در تقویم زرتشتی، به جای آن نام ایزد آن روز آمده است.
 4. برای رفتن به ماه بعد یا قبل، از دکمه‌های ‹ و › استفاده کن، یا روی جدول انگشتت را به چپ و راست بکش. دکمهٔ «امروز» تو را به امروز برمی‌گرداند.
 5. اگر روی یک روز بزنی، پایین صفحه همان تاریخ را در همهٔ تقویم‌ها و به میلادی نشان می‌دهد.
 
@@ -58,7 +55,7 @@
 
 ## English
 
-**Gahnameh** is a minimal Persian calendar web app, designed and engineered by **Bahman Ashtari**. It shows the current month in Solar Hijri, Lunar Hijri, Imperial, Zoroastrian, Yazdgerdi and Kurdish calendars.
+**Gahnameh** is a minimal Persian calendar web app, designed and engineered by **Bahman Ashtari**. It shows the current month in the Solar Hijri, Imperial and Zoroastrian calendars.
 
 - **Use:** open https://bahmanashtari.github.io/gahnameh/, pick a calendar from the menu, swipe or use the arrows to change months, and tap a day to see it in every calendar.
 - **Android:** open in Chrome, then ⋮ menu, then *Install app* or *Add to Home screen*.
