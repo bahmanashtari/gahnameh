@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e7c86">
+<meta name="description" content="تقویم ساده با گاه‌شماری‌های ایرانی: خورشیدی، قمری، شاهنشاهی، زرتشتی، یزدگردی و کردی">
+<title>گاهنامه</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>گاهنامه</h1>
+    <label class="pick"><span hidden>تقویم</span><select id="cal" aria-label="انتخاب تقویم"></select></label>
+  </header>
+  <p class="today" id="today"></p>
+  <div class="nav">
+    <button id="prev" aria-label="ماه قبل">›</button>
+    <h2 id="title"></h2>
+    <button id="go">امروز</button>
+    <button id="next" aria-label="ماه بعد">‹</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <section class="info" id="info"></section>
+  <p class="note" id="note"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
