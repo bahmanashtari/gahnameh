@@ -59,3 +59,8 @@ footer span{display:block;font-size:13px;direction:ltr}
 .dots button[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 .dots [data-v=blue]{--c:#8ab4f8}.dots [data-v=gold]{--c:#e3b35b}.dots [data-v=rose]{--c:#f28b82}.dots [data-v=violet]{--c:#c58af9}
 :root[data-mode=light] .dots [data-v=blue]{--c:#1a73e8}:root[data-mode=light] .dots [data-v=gold]{--c:#a86b00}:root[data-mode=light] .dots [data-v=rose]{--c:#c5221f}:root[data-mode=light] .dots [data-v=violet]{--c:#8430ce}
+.c i{width:5px;height:5px;border-radius:50%;margin-top:1px}
+.c i.ev{background:var(--acc)}.c i.nb{box-shadow:inset 0 0 0 1px var(--mut)}
+.c.t i.ev{background:var(--bg)}.c.t i.nb{box-shadow:inset 0 0 0 1px var(--bg)}
+.info ul.evs{margin-bottom:12px;gap:6px}
+.info ul.evs li{display:block;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-size:15px}
