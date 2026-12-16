@@ -24,13 +24,13 @@ const shDoy=d=>{const p=persian(d);return p.m<=6?(p.m-1)*31+p.d:186+(p.m-7)*30+p
 const greg=d=>({y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()});
 const zoroDay=p=>p.m===13?GATHA[p.d-1]:YZ[p.d-1];
 const CALS=[
- {id:'sh',name:'خورشیدی (هجری شمسی)',get:persian,mon:(y,m)=>PM[m-1],sub:d=>fa(greg(d).d)},
+ {id:'sh',name:'خورشیدی',get:persian,mon:(y,m)=>PM[m-1],sub:d=>fa(greg(d).d)},
  {id:'ip',name:'شاهنشاهی',get:d=>{const p=persian(d);return{...p,y:p.y+1180}},mon:(y,m)=>PM[m-1],sub:d=>fa(greg(d).d)},
  {id:'zr',name:'زرتشتی (دینی / باستانی)',get:d=>{const p=persian(d),n=shDoy(d);return n>360?{y:p.y+2359,m:13,d:n-360}:{y:p.y+2359,m:Math.floor((n-1)/30)+1,d:(n-1)%30+1}},mon:(y,m)=>m===13?'گاهان (پنجه)':PM[m-1],sub:(d,p)=>zoroDay(p)}
 ];
 const NOTES={
  zr:'ماه‌ها ۳۰ روزه‌اند و پنج روز گاهان (در سال کبیسه شش روز) پایان سال می‌آید. زیر هر روز نام ایزد آن روز آمده است.',
- ip:'همان تقویم خورشیدی با مبدأ تاج‌گذاری کوروش (۱۱۸۰ سال پیش از هجرت).'
+ ip:'همان ماه‌های خورشیدی، با سال‌شماری از تاج‌گذاری کوروش بزرگ.'
 };
 const full=(c,d)=>{const p=c.get(d);return fa(p.d)+' '+c.mon(p.y,p.m)+' '+fa(p.y)};
 const gFull=d=>{const g=greg(d);return fa(g.d)+' '+GM[g.m-1]+' '+fa(g.y)};

@@ -8,7 +8,7 @@
 
 ## تقویم‌ها
 
-- خورشیدی (هجری شمسی)
+- خورشیدی
 - شاهنشاهی
 - زرتشتی (دینی / باستانی)، با نام ایزد هر روز
 
@@ -57,7 +57,7 @@
 
 ## English
 
-**Gahnameh** is a minimal Persian calendar web app, designed and engineered by **Bahman Ashtari**. It shows the current month in the Solar Hijri, Imperial and Zoroastrian calendars.
+**Gahnameh** is a minimal Persian calendar web app, designed and engineered by **Bahman Ashtari**. It shows the current month in the Solar (Khorshidi), Imperial and Zoroastrian calendars.
 
 - **Use:** open https://bahmanashtari.github.io/gahnameh/, pick a calendar from the menu, swipe or use the arrows to change months, and tap a day to see it in every calendar. Under *رنگ زمینه* (Theme) pick light, dark or automatic mode and one of four accent colors.
 - **Android:** open in Chrome, then ⋮ menu, then *Install app* or *Add to Home screen*.
