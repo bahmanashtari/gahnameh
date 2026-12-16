@@ -1,8 +1,8 @@
 // Offline cache for the app's own files only. No network calls to other sites.
-const CACHE = 'gahnameh-v19';
+const CACHE = 'gahnameh-v20';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'events.js', 'theme.js', 'manifest.webmanifest',
-  'fonts/vazirmatn.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png',
-  'icons/emblem.webp', 'icons/emblem-s.webp', 'icons/favicon-32.png'];
+  'fonts/vazirmatn.woff2', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/maskable-512-v2.png', 'icons/icon-180-v2.png',
+  'icons/emblem.webp', 'icons/emblem-s.webp', 'icons/favicon-32-v2.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
