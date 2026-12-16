@@ -1,5 +1,5 @@
 // Occasions for each calendar. [month, day, text, year?]
-// sh and ip use Solar Hijri month/day; a year, if given, is the Solar Hijri year of the event.
+// sh and ip use Khorshidi (solar) month/day; a year, if given, is the Khorshidi year of the event.
 // zr uses Zoroastrian (Bastani) month/day; month 13 is the five (six) Gatha days.
 // Policy: nothing Islamic, Arab or Christian.
 window.GAH_EVENTS = (function(){
