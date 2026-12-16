@@ -51,6 +51,10 @@ function bounds(d){const p=cal.get(d);let s=d,e=d;
   while(true){const q=cal.get(add(e,1));if(q.m!==p.m||q.y!==p.y)break;e=add(e,1)}
   return{s,e,p}}
 
+const EV=window.GAH_EVENTS||{};
+function events(d){const q=cal.get(d),list=(EV[cal.id]||[]).filter(e=>e[0]===q.m&&e[1]===q.d).map(e=>e[2]+(e[3]?' ('+fa(cal.id==='ip'?e[3]+1180:cal.id==='zr'?e[3]+2359:e[3])+')':''));
+  if((cal.id==='sh'||cal.id==='ip')&&q.m===12&&col(d)===3&&cal.get(add(d,8)).m===1)list.unshift('شب چهارشنبه‌سوری');
+  return list}
 function render(){
   const {s,e,p}=bounds(view);
   $('today').innerHTML='امروز <b>'+WD[col(TODAY)]+' '+full(cal,TODAY)+'</b>';
@@ -61,9 +65,11 @@ function render(){
   h+='<div></div>'.repeat(col(s));
   for(let d=s;d<=e;d=add(d,1)){const q=cal.get(d);
     const cls=['c',col(d)===6?'fri':'',same(d,TODAY)?'t':'',same(d,sel)?'sel':''].join(' ');
-    h+=`<button class="${cls}" data-t="${d.getTime()}" aria-label="${full(cal,d)}"><span class="n">${fa(q.d)}</span><span class="s">${cal.sub(d,q)}</span></button>`}
+    const ev=events(d),main=ev.some(t=>t!=='روز نبر');
+    h+=`<button class="${cls}" data-t="${d.getTime()}" aria-label="${full(cal,d)}${ev.length?'، '+ev.join('، '):''}"><span class="n">${fa(q.d)}</span><span class="s">${cal.sub(d,q)}</span><i class="${main?'ev':ev.length?'nb':''}"></i></button>`}
   $('grid').innerHTML=h;
-  $('info').innerHTML='<h3>'+WD[col(sel)]+'، '+full(cal,sel)+'</h3><ul>'+
+  const se=events(sel);
+  $('info').innerHTML='<h3>'+WD[col(sel)]+'، '+full(cal,sel)+'</h3>'+(se.length?'<ul class="evs">'+se.map(t=>`<li>${t}</li>`).join('')+'</ul>':'')+'<ul>'+
     CALS.map(c=>`<li class="${c===cal?'on':''}"><span>${c.name}</span><span>${full(c,sel)}${c.id==='zr'?' · روز '+zoroDay(c.get(sel)):''}</span></li>`).join('')+
     `<li><span>میلادی</span><span>${gFull(sel)}</span></li></ul>`;
   $('note').textContent=NOTES[cal.id]||'';
