@@ -70,10 +70,14 @@ function render(){
     h+=`<button class="${cls}" data-t="${d.getTime()}" aria-label="${full(cal,d)}${ev.length?'، '+ev.join('، '):''}"><span class="n">${fa(q.d)}</span><span class="s">${cal.sub(d,q)}</span><i class="${main?'ev':ev.length?'nb':''}"></i></button>`}
   $('grid').innerHTML=h;
   const se=events(sel);
-  $('info').innerHTML='<h3>'+WD[col(sel)]+'، '+full(cal,sel)+'</h3>'+(se.length?'<ul class="evs">'+se.map(t=>`<li>${t}</li>`).join('')+'</ul>':'')+'<ul>'+
-    CALS.map(c=>`<li class="${c===cal?'on':''}"><span>${c.name}</span><span>${full(c,sel)}${c.id==='zr'?' · روز '+zoroDay(c.get(sel)):''}</span></li>`).join('')+
-    `<li><span>میلادی</span><span>${gFull(sel)}</span></li></ul>`;
-  $('note').textContent=NOTES[cal.id]||'';
+  const evs=se.length?'<ul class="evs">'+se.map(t=>`<li>${t}</li>`).join('')+'</ul>':'<p class="none">مناسبتی ثبت نشده است.</p>';
+  $('info').innerHTML='<section class="sec"><h3>'+WD[col(sel)]+'، '+full(cal,sel)+'</h3>'+evs+'</section>'+
+    '<section class="sec"><h4>این روز در گاه‌شمارهای دیگر</h4><ul class="cmp">'+
+    CALS.filter(c=>c!==cal).map(c=>`<li><span>${c.name}</span><span>${full(c,sel)}${c.id==='zr'?' · روز '+zoroDay(c.get(sel)):''}</span></li>`).join('')+
+    `<li><span>میلادی</span><span>${gFull(sel)}</span></li></ul></section>`;
+  const nt=NOTES[cal.id];
+  $('note').innerHTML=nt?'<h4>دربارهٔ گاه‌شمار '+cal.name+'</h4><p>'+nt+'</p>':'';
+  $('note').hidden=!nt;
 }
 function shift(dir){const {s,e}=bounds(view);view=dir>0?add(e,1):add(s,-1);sel=bounds(view).s;if(bounds(TODAY).s.getTime()===sel.getTime())sel=TODAY;render()}
 

@@ -33,18 +33,10 @@ select,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 .c.t{background:var(--acc);color:var(--bg)}
 .c.t .n,.c.t .s{color:var(--bg)}
 .c.sel:not(.t){box-shadow:inset 0 0 0 2px var(--acc)}
-.info{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:14px}
-.info h3{margin:0 0 8px;font-size:15px;font-weight:600}
-.info ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.info li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:5px 0}
-.info li span:first-child{color:var(--mut)}
-.info li.on span:last-child{color:var(--acc);font-weight:600}
-.note{font-size:13px;color:var(--mut);margin:0}
 @media(prefers-reduced-motion:no-preference){.c{transition:background .15s}}
-footer{margin-top:8px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:14px;color:var(--mut);text-align:center}
+footer{margin-top:20px;font-size:14px;color:var(--mut);text-align:center}
 footer b{color:var(--ink);font-weight:600}
 footer span{display:block;font-size:13px;direction:ltr}
-.look{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding-top:6px}
 .look summary{cursor:pointer;color:var(--mut);font-size:15px;min-height:44px;display:flex;align-items:center;list-style:none}
 .look summary::-webkit-details-marker{display:none}
 .look summary::after{content:"";width:7px;height:7px;border:solid var(--mut);border-width:0 0 2px 2px;transform:rotate(-45deg);margin-inline-start:10px;margin-top:-4px}
@@ -63,8 +55,6 @@ footer span{display:block;font-size:13px;direction:ltr}
 .c i{width:5px;height:5px;border-radius:50%;margin-top:1px}
 .c i.ev{background:var(--acc)}.c i.nb{box-shadow:inset 0 0 0 1px var(--mut)}
 .c.t i.ev{background:var(--bg)}.c.t i.nb{box-shadow:inset 0 0 0 1px var(--bg)}
-.info ul.evs{margin-bottom:12px;gap:6px}
-.info ul.evs li{display:block;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-size:15px}
 
 /* Opening screen: the emblem's wings unfold from the calendar, the flame glows, then it fades into the app. */
 .splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:6vh;
@@ -82,3 +72,16 @@ footer span{display:block;font-size:13px;direction:ltr}
 @keyframes sp-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.splash{display:none}}
+.info{display:flex;flex-direction:column;gap:28px;margin-top:10px}
+.sec h3{margin:0 0 12px;font-size:19px;font-weight:700;line-height:1.3}
+.sec h4{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--mut)}
+.evs,.cmp{list-style:none;margin:0;padding:0;display:grid}
+.evs{gap:10px}
+.evs li{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.5}
+.evs li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);transform:translateY(-2px)}
+.none{margin:0;color:var(--mut);font-size:15px}
+.cmp li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0}
+.cmp li span:first-child{color:var(--mut)}
+.note p{margin:0;font-size:14px;color:var(--mut);line-height:1.7}
+.look summary{color:var(--ink);font-weight:600;font-size:14px}
+main>.sec{margin-top:10px}
