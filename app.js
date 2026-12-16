@@ -65,7 +65,7 @@ function render(){
   h+='<div></div>'.repeat(col(s));
   for(let d=s;d<=e;d=add(d,1)){const q=cal.get(d);
     const cls=['c',col(d)===6?'fri':'',same(d,TODAY)?'t':'',same(d,sel)?'sel':''].join(' ');
-    const ev=events(d),main=ev.some(t=>t!=='روز نبر');
+    const ev=events(d),main=ev.some(t=>t!=='نبر');
     h+=`<button class="${cls}" data-t="${d.getTime()}" aria-label="${full(cal,d)}${ev.length?'، '+ev.join('، '):''}"><span class="n">${fa(q.d)}</span><span class="s">${cal.sub(d,q)}</span><i class="${main?'ev':ev.length?'nb':''}"></i></button>`}
   $('grid').innerHTML=h;
   const se=events(sel);
