@@ -53,6 +53,7 @@ function bounds(d){const p=cal.get(d);let s=d,e=d;
 
 const EV=window.GAH_EVENTS||{};
 function events(d){const q=cal.get(d),list=(EV[cal.id]||[]).filter(e=>e[0]===q.m&&e[1]===q.d).map(e=>e[2]+(e[3]?' ('+fa(cal.id==='ip'?e[3]+1180:cal.id==='zr'?e[3]+2359:e[3])+')':''));
+  if(cal.id==='sh'){const g=greg(d);for(const e of EV.shGreg||[])if(e[0]===g.m&&e[1]===g.d)list.push(e[2])}
   if((cal.id==='sh'||cal.id==='ip')&&q.m===12&&col(d)===3&&cal.get(add(d,8)).m===1)list.unshift('شب چهارشنبه‌سوری');
   return list}
 function render(){
