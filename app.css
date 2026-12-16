@@ -9,7 +9,8 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:18px}
 header{display:flex;align-items:center;gap:12px}
-h1{font-size:20px;font-weight:800;margin:0;flex:1}
+h1{font-size:20px;font-weight:800;margin:0;flex:1;display:flex;align-items:center;gap:10px}
+.logo{height:34px;width:auto;display:block}
 select,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pick{position:relative}
 .pick select{appearance:none;font-size:16px;font-weight:600;height:44px;padding:0 14px 0 36px;border-radius:22px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -64,3 +65,20 @@ footer span{display:block;font-size:13px;direction:ltr}
 .c.t i.ev{background:var(--bg)}.c.t i.nb{box-shadow:inset 0 0 0 1px var(--bg)}
 .info ul.evs{margin-bottom:12px;gap:6px}
 .info ul.evs li{display:block;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-size:15px}
+
+/* Opening screen: the emblem's wings unfold from the calendar, the flame glows, then it fades into the app. */
+.splash{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:6vh;
+  background:radial-gradient(circle at 50% 42%,color-mix(in srgb,#e3b35b 9%,var(--bg)),var(--bg) 62%);animation:sp-out .7s ease 2.4s forwards}
+.splash.out{animation:sp-out .3s ease forwards}
+.splash .mark{position:relative;width:min(66vw,270px);margin-bottom:18px}
+.splash img{display:block;width:100%;height:auto;animation:sp-wings 1.5s cubic-bezier(.22,.8,.24,1) both}
+.splash .glow{position:absolute;left:50%;top:40%;width:24%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgb(255 150 70/.5),rgb(255 150 70/0) 68%);animation:sp-glow 1.6s ease-out .9s forwards}
+.splash .word,.splash .sub{margin:0;opacity:0;animation:sp-up .8s ease-out forwards}
+.splash .word{font-size:30px;font-weight:800;color:var(--ink);animation-delay:1s}
+.splash .sub{font-size:14px;color:var(--mut);animation-delay:1.25s}
+@keyframes sp-wings{0%{opacity:0;transform:scale(.94);clip-path:inset(0 35% 0 35%)}30%{opacity:1;clip-path:inset(0 35% 0 35%)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes sp-glow{0%{opacity:0;scale:.6}45%{opacity:1;scale:1.15}70%{opacity:.6;scale:1}100%{opacity:.85;scale:1.05}}
+@keyframes sp-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.splash{display:none}}
