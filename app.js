@@ -91,5 +91,6 @@ for(const [id,key] of [['mode','gah-mode'],['acc','gah-acc']])$(id).addEventList
 look();
 render();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const t=local();if(!same(t,TODAY)){const onToday=same(sel,TODAY);TODAY=t;if(onToday)view=sel=TODAY;render()}});
+{const sp=$('splash');if(sp){sp.addEventListener('click',()=>sp.classList.add('out'));sp.addEventListener('animationend',e=>{if(e.animationName==='sp-out')sp.remove()})}}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
