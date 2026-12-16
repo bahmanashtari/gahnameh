@@ -1,5 +1,5 @@
 // Offline cache for the app's own files only. No network calls to other sites.
-const CACHE = 'gahnameh-v12';
+const CACHE = 'gahnameh-v13';
 const FILES = ['./', 'index.html', 'app.css', 'app.js', 'events.js', 'theme.js', 'manifest.webmanifest',
   'fonts/vazirmatn.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png'];
 
@@ -13,12 +13,12 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-// Network first (so updates arrive), cache as fallback when offline.
+// Network first, revalidating with the server every time (so updates arrive at once), cache as fallback when offline.
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
       if (res.ok && res.type === 'basic') {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy));
