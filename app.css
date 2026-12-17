@@ -12,9 +12,6 @@ header{display:flex;align-items:center;gap:12px}
 h1{font-size:20px;font-weight:800;margin:0;flex:1;display:flex;align-items:center;gap:10px}
 .logo{height:34px;width:auto;display:block}
 select,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.pick{position:relative}
-.pick select{appearance:none;font-size:16px;font-weight:600;height:44px;padding:0 14px 0 36px;border-radius:22px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.pick::after{content:"";position:absolute;left:16px;top:18px;width:7px;height:7px;border:solid var(--mut);border-width:0 0 2px 2px;transform:rotate(-45deg);pointer-events:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .today{font-size:15px;color:var(--mut);margin:-6px 0 0}
 .today b{color:var(--ink);font-weight:600}
@@ -37,13 +34,7 @@ select,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer
 footer{margin-top:20px;font-size:14px;color:var(--mut);text-align:center}
 footer b{color:var(--ink);font-weight:600}
 footer span{display:block;font-size:13px;direction:ltr}
-.look summary{cursor:pointer;color:var(--mut);font-size:15px;min-height:44px;display:flex;align-items:center;list-style:none}
-.look summary::-webkit-details-marker{display:none}
-.look summary::after{content:"";width:7px;height:7px;border:solid var(--mut);border-width:0 0 2px 2px;transform:rotate(-45deg);margin-inline-start:10px;margin-top:-4px}
-.look[open] summary::after{transform:rotate(135deg);margin-top:4px}
-.look .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0}
-.look .row>span{color:var(--mut);font-size:15px}
-.seg{display:flex;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:22px;padding:3px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:22px;padding:3px}
 .seg button{height:38px;padding:0 14px;border-radius:19px;font-size:14px;color:var(--mut)}
 .seg button[aria-checked=true]{background:var(--acc);color:var(--bg);font-weight:600}
 .dots{display:flex;gap:10px}
@@ -83,5 +74,20 @@ footer span{display:block;font-size:13px;direction:ltr}
 .cmp li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0}
 .cmp li span:first-child{color:var(--mut)}
 .note p{margin:0;font-size:14px;color:var(--mut);line-height:1.7}
-.look summary{color:var(--ink);font-weight:600;font-size:14px}
 main>.sec{margin-top:10px}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:relative;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:16px;padding:4px;margin-top:-4px}
+.tabs button{height:42px;border-radius:12px;font-size:15px;font-weight:600;color:var(--mut);position:relative;z-index:1}
+.tabs button[aria-checked=true]{color:var(--ink)}
+.tabs i{position:absolute;top:4px;bottom:4px;border-radius:12px;background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+:root[data-mode=light] .tabs i{box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
+.sheet{position:fixed;inset-inline:0;bottom:0;z-index:21;max-width:520px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px max(18px,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));box-shadow:0 -8px 30px rgba(0,0,0,.35);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+:root[data-mode=light] .sheet{box-shadow:0 -8px 30px rgba(0,0,0,.14)}
+body.sheet-open .scrim{opacity:1}body.sheet-open .sheet{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 25%,transparent);margin:0 auto 14px}
+.sheet h3{margin:0 0 4px;font-size:17px}
+.sheet .lbl{margin:16px 0 8px;font-size:13px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.tabs i{transition:inset-inline-start .25s,width .25s}.tabs button{transition:color .2s}}
+@media(prefers-reduced-motion:reduce){.scrim,.sheet{transition:none}}

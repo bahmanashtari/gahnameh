@@ -15,12 +15,12 @@
 ## روش استفاده
 
 1. لینک اپ را باز کن.
-2. از منوی بالای صفحه تقویمی را که می‌خواهی انتخاب کن.
+2. از نوار زیر لوگو یکی از سه تقویم را انتخاب کن.
 3. ماه جاری نمایش داده می‌شود و امروز رنگی است. عدد کوچک زیر هر روز، روز میلادی است. در تقویم زرتشتی، به جای آن نام ایزد آن روز آمده است.
 4. برای رفتن به ماه بعد یا قبل، از دکمه‌های ‹ و › استفاده کن، یا روی جدول انگشتت را به چپ و راست بکش. دکمهٔ «امروز» تو را به امروز برمی‌گرداند.
 5. اگر روی یک روز بزنی، پایین صفحه همان تاریخ را در همهٔ تقویم‌ها و به میلادی نشان می‌دهد.
 
-6. از بخش «رنگ زمینه» پایین صفحه می‌توانی حالت روشن، تیره یا خودکار (هماهنگ با تنظیم گوشی) و یکی از چهار رنگ اصلی (آبی، سبز، سرخ، بنفش) را انتخاب کنی.
+6. با دکمه‌ی گرد پالت کنار لوگو، «رنگ زمینه» از پایین صفحه باز می‌شود و می‌توانی حالت روشن، تیره یا خودکار (هماهنگ با تنظیم گوشی) و یکی از چهار رنگ اصلی (آبی، سبز، سرخ، بنفش) را انتخاب کنی.
 
 اپ تقویم، حالت و رنگی را که انتخاب کرده‌ای به خاطر می‌سپارد.
 
@@ -89,7 +89,7 @@ git checkout dev
 
 **Gahnameh** is a minimal Persian calendar web app, designed and engineered by **Bahman Ashtari**. It shows the current month in the Solar (Khorshidi), Imperial and Zoroastrian calendars.
 
-- **Use:** open https://bahmanashtari.github.io/gahnameh/, pick a calendar from the menu, swipe or use the arrows to change months, and tap a day to see it in every calendar. Under *رنگ زمینه* (Theme) pick light, dark or automatic mode and one of four accent colors.
+- **Use:** open https://bahmanashtari.github.io/gahnameh/, pick a calendar from the tabs under the logo, swipe or use the arrows to change months, and tap a day to see it in every calendar. The palette button beside the logo opens *رنگ زمینه* (Theme): pick light, dark or automatic mode and one of four accent colors.
 - **Android:** open in Chrome, then ⋮ menu, then *Install app* or *Add to Home screen*.
 - **iPhone / iPad:** open in Safari, then Share, then *Add to Home Screen*.
 - **Desktop:** open in Chrome or Edge, then click the install icon in the address bar.

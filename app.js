@@ -42,9 +42,11 @@ const $=id=>document.getElementById(id);
 let cal, sel=TODAY, view=TODAY;
 const store={get(){try{return localStorage.getItem('gah-cal')}catch(e){return null}},set(v){try{localStorage.setItem('gah-cal',v)}catch(e){}}};
 
-$('cal').innerHTML=CALS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+$('cal').insertAdjacentHTML('beforeend',CALS.map(c=>`<button data-v="${c.id}" role="radio">${c.name.split(' (')[0]}</button>`).join(''));
 cal=CALS.find(c=>c.id===store.get())||CALS[0];
-$('cal').value=cal.id;
+function tabs(){const t=$('cal'),i=t.querySelector('i');let on;for(const b of t.querySelectorAll('button')){const s=b.dataset.v===cal.id;b.setAttribute('aria-checked',String(s));if(s)on=b}
+  if(on){i.style.width=on.offsetWidth+'px';i.style.insetInlineStart=(t.getBoundingClientRect().right-on.getBoundingClientRect().right)+'px'}}
+tabs();addEventListener('resize',tabs);if(document.fonts)document.fonts.ready.then(tabs);
 
 function bounds(d){const p=cal.get(d);let s=d,e=d;
   while(true){const q=cal.get(add(s,-1));if(q.m!==p.m||q.y!==p.y)break;s=add(s,-1)}
@@ -81,12 +83,18 @@ function render(){
 }
 function shift(dir){const {s,e}=bounds(view);view=dir>0?add(e,1):add(s,-1);sel=bounds(view).s;if(bounds(TODAY).s.getTime()===sel.getTime())sel=TODAY;render()}
 
-$('cal').addEventListener('change',ev=>{cal=CALS.find(c=>c.id===ev.target.value);store.set(cal.id);view=sel;render()});
+$('cal').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(!b||b.dataset.v===cal.id)return;cal=CALS.find(c=>c.id===b.dataset.v);store.set(cal.id);tabs();view=sel;render()});
+const sheet=$('sheet'),scrim=$('scrim');
+function openSheet(){scrim.hidden=sheet.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('sheet-open')));sheet.querySelector('[aria-checked=true]')?.focus()}
+function closeSheet(){document.body.classList.remove('sheet-open');setTimeout(()=>{if(!document.body.classList.contains('sheet-open'))scrim.hidden=sheet.hidden=true},300);$('themebtn').focus()}
+$('themebtn').addEventListener('click',openSheet);scrim.addEventListener('click',closeSheet);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!sheet.hidden)closeSheet()});
+let sy=null;sheet.addEventListener('touchstart',ev=>{sy=ev.touches[0].clientY},{passive:true});sheet.addEventListener('touchend',ev=>{if(sy!==null&&ev.changedTouches[0].clientY-sy>60)closeSheet();sy=null});
 $('prev').addEventListener('click',()=>shift(-1));
 $('next').addEventListener('click',()=>shift(1));
 $('go').addEventListener('click',()=>{view=sel=TODAY;render()});
 $('grid').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;sel=new Date(+b.dataset.t);render()});
-document.addEventListener('keydown',ev=>{if(ev.target.tagName==='SELECT')return;if(ev.key==='ArrowLeft')shift(1);if(ev.key==='ArrowRight')shift(-1)});
+document.addEventListener('keydown',ev=>{if(!sheet.hidden)return;if(ev.key==='ArrowLeft')shift(1);if(ev.key==='ArrowRight')shift(-1)});
 let x0=null;
 $('grid').addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});
 $('grid').addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)shift(dx>0?1:-1)});
