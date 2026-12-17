@@ -93,8 +93,25 @@ let sy=null;sheet.addEventListener('touchstart',ev=>{sy=ev.touches[0].clientY},{
 $('prev').addEventListener('click',()=>shift(-1));
 $('next').addEventListener('click',()=>shift(1));
 $('go').addEventListener('click',()=>{view=sel=TODAY;render()});
-$('grid').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;sel=new Date(+b.dataset.t);render()});
-document.addEventListener('keydown',ev=>{if(!sheet.hidden)return;if(ev.key==='ArrowLeft')shift(1);if(ev.key==='ArrowRight')shift(-1)});
+// Splash cards (dev test): every occasion of the day from all three calendars, one card each.
+const SP=window.GAH_SPLASH||{};
+function dayCards(d){const m=new Map();
+  for(const c of CALS){const q=c.get(d);let l=(EV[c.id]||[]).filter(e=>e[0]===q.m&&e[1]===q.d).map(e=>e[2]);
+    if(c.id==='sh'){const g=greg(d);for(const e of EV.shGreg||[])if(e[0]===g.m&&e[1]===g.d)l.push(e[2])}
+    for(const t of l){if(!SP[t])continue;if(!m.has(t))m.set(t,[]);m.get(t).push(c.name.split(' (')[0])}}
+  return [...m].map(([t,cs])=>({...SP[t],cals:cs}))}
+let cards=[],ci=0;
+function showCard(){const k=cards[ci],sp=$('splash');
+  sp.querySelector('.art').innerHTML=k.art;sp.querySelector('.tag').textContent='گاه‌شمار '+k.cals.join(' و ');
+  sp.querySelector('h2').textContent=k.title;sp.querySelector('.txt').textContent=k.text;
+  sp.querySelector('.count').textContent=cards.length>1?fa(ci+1)+' از '+fa(cards.length):'';
+  $('spnext').textContent=ci<cards.length-1?'بعدی':'ورود به تقویم';sp.scrollTop=0}
+function openCards(d){cards=dayCards(d);ci=0;if(!cards.length)return;showCard();const sp=$('splash');sp.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add('on')));$('spnext').focus()}
+function nextCard(){if(ci<cards.length-1){ci++;showCard();return}const sp=$('splash');sp.classList.remove('on');setTimeout(()=>{sp.hidden=true},250)}
+$('spnext').addEventListener('click',nextCard);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('splash').hidden)nextCard()});
+$('grid').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;sel=new Date(+b.dataset.t);render();openCards(sel)});
+document.addEventListener('keydown',ev=>{if(!sheet.hidden||!$('splash').hidden)return;if(ev.key==='ArrowLeft')shift(1);if(ev.key==='ArrowRight')shift(-1)});
 let x0=null;
 $('grid').addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});
 $('grid').addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)shift(dx>0?1:-1)});
