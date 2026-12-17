@@ -1,7 +1,7 @@
 // Applies the saved theme before the page paints. Stores only two short values on this device.
 (function(){
-  var MODES=['auto','light','dark'], ACCS=['blue','gold','rose','violet'];
-  function get(k,ok,d){try{var v=localStorage.getItem(k);return ok.indexOf(v)>=0?v:d}catch(e){return d}}
+  var MODES=['auto','light','dark'], ACCS=['blue','green','rose','violet'];
+  function get(k,ok,d){try{var v=localStorage.getItem(k);if(v==='gold')v='green';return ok.indexOf(v)>=0?v:d}catch(e){return d}}
   var mq=window.matchMedia('(prefers-color-scheme: light)');
   function apply(){
     var m=get('gah-mode',MODES,'auto'), r=document.documentElement;
