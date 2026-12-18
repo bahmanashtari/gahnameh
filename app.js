@@ -72,7 +72,7 @@ function render(){
     h+=`<button class="${cls}" data-t="${d.getTime()}" aria-label="${full(cal,d)}${ev.length?'، '+ev.join('، '):''}"><span class="n">${fa(q.d)}</span><span class="s">${cal.sub(d,q)}</span><i class="${main?'ev':ev.length?'nb':''}"></i></button>`}
   $('grid').innerHTML=h;
   const se=events(sel);
-  const evs=se.length?'<ul class="evs">'+se.map(t=>`<li>${t}</li>`).join('')+'</ul>':'<p class="none">مناسبتی ثبت نشده است.</p>';
+  const evs=se.length?'<ul class="evs">'+se.map(t=>cardFor(t)?`<li><button class="evb" data-ev="${t}">${t}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></li>`:`<li>${t}</li>`).join('')+'</ul>':'<p class="none">مناسبتی ثبت نشده است.</p>';
   $('info').innerHTML='<section class="sec"><h3>'+WD[col(sel)]+'، '+full(cal,sel)+'</h3>'+evs+'</section>'+
     '<section class="sec"><h4>این روز در گاه‌شمارهای دیگر</h4><ul class="cmp">'+
     CALS.filter(c=>c!==cal).map(c=>`<li><span>${c.name}</span><span>${full(c,sel)}${c.id==='zr'?' · روز '+zoroDay(c.get(sel)):''}</span></li>`).join('')+
@@ -93,25 +93,19 @@ let sy=null;sheet.addEventListener('touchstart',ev=>{sy=ev.touches[0].clientY},{
 $('prev').addEventListener('click',()=>shift(-1));
 $('next').addEventListener('click',()=>shift(1));
 $('go').addEventListener('click',()=>{view=sel=TODAY;render()});
-// Splash cards (dev test): every occasion of the day from all three calendars, one card each.
-const SP=window.GAH_SPLASH||{};
-function dayCards(d){const m=new Map();
-  for(const c of CALS){const q=c.get(d);let l=(EV[c.id]||[]).filter(e=>e[0]===q.m&&e[1]===q.d).map(e=>e[2]);
-    if(c.id==='sh'){const g=greg(d);for(const e of EV.shGreg||[])if(e[0]===g.m&&e[1]===g.d)l.push(e[2])}
-    for(const t of l){if(!SP[t])continue;if(!m.has(t))m.set(t,[]);m.get(t).push(c.name.split(' (')[0])}}
-  return [...m].map(([t,cs])=>({...SP[t],cals:cs}))}
-let cards=[],ci=0;
-function showCard(){const k=cards[ci],sp=$('splash');
-  sp.querySelector('.art').innerHTML=k.art;sp.querySelector('.tag').textContent='گاه‌شمار '+k.cals.join(' و ');
-  sp.querySelector('h2').textContent=k.title;sp.querySelector('.txt').textContent=k.text;
-  sp.querySelector('.count').textContent=cards.length>1?fa(ci+1)+' از '+fa(cards.length):'';
-  $('spnext').textContent=ci<cards.length-1?'بعدی':'ورود به تقویم';sp.scrollTop=0}
-function openCards(d){cards=dayCards(d);ci=0;if(!cards.length)return;showCard();const sp=$('splash');sp.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>sp.classList.add('on')));$('spnext').focus()}
-function nextCard(){if(ci<cards.length-1){ci++;showCard();return}const sp=$('splash');sp.classList.remove('on');setTimeout(()=>{sp.hidden=true},250)}
-$('spnext').addEventListener('click',nextCard);
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('splash').hidden)nextCard()});
-$('grid').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;sel=new Date(+b.dataset.t);render();openCards(sel)});
-document.addEventListener('keydown',ev=>{if(!sheet.hidden||!$('splash').hidden)return;if(ev.key==='ArrowLeft')shift(1);if(ev.key==='ArrowRight')shift(-1)});
+// Occasion cards (dev test): tap an occasion in the day panel to open its card.
+const CARDS=window.GAH_CARDS||{};
+const cardFor=t=>{let k=null;for(const key in CARDS)if(t.startsWith(key)&&(!k||key.length>k.length))k=key;return k&&CARDS[k]};
+let lastBtn=null;
+function openCard(k){const p=$('pop');p.querySelector('.art').innerHTML=k.art;p.querySelector('.tag').textContent='گاه‌شمار '+cal.name.split(' (')[0];
+  p.querySelector('h2').textContent=k.title;p.querySelector('.txt').textContent=k.text;p.querySelector('.scroll').scrollTop=0;
+  p.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('on')));$('popx').focus()}
+function closeCard(){const p=$('pop');p.classList.remove('on');setTimeout(()=>{if(!p.classList.contains('on'))p.hidden=true},250);lastBtn?.focus()}
+$('popx').addEventListener('click',closeCard);$('pop').addEventListener('click',ev=>{if(ev.target.id==='pop')closeCard()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('pop').hidden)closeCard()});
+$('info').addEventListener('click',ev=>{const b=ev.target.closest('[data-ev]');if(!b)return;const k=cardFor(b.dataset.ev);if(k){lastBtn=b;openCard(k)}});
+$('grid').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;sel=new Date(+b.dataset.t);render()});
+document.addEventListener('keydown',ev=>{if(!sheet.hidden||!$('pop').hidden)return;if(ev.key==='ArrowLeft')shift(1);if(ev.key==='ArrowRight')shift(-1)});
 let x0=null;
 $('grid').addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});
 $('grid').addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)shift(dx>0?1:-1)});
